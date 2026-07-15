@@ -1,0 +1,9 @@
+[project]
+name = "motionframe"
+version = "0.1.0"
+description = "Local Python video-to-Apple-Live-Photo and Google-Motion-Photo converter"
+requires-python = ">=3.10,<3.13"
+dependencies = []
+
+[tool.uv]
+package = false

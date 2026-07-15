@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#12131a" />
+    <title>MotionFrame · 视频转动态照片</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <p class="eyebrow">MOTIONFRAME / PYTHON</p>
+        <h1>视频转动态照片</h1>
+        <p class="intro">选择目标生态，生成符合其文件格式和元数据约定的动态照片。</p>
+      </header>
+
+      <form id="converter" class="card">
+        <fieldset>
+          <legend>选择输出格式</legend>
+          <div class="choices">
+            <label class="choice selected">
+              <input type="radio" name="mode" value="apple" checked />
+              <span><strong>Apple Live Photo</strong><small>MOV + JPG 配对文件，适合导入 iPhone「照片」</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="mode" value="google" />
+              <span><strong>Google Motion Photo</strong><small>单个 JPG 内嵌 MP4，适合 Google 相册与兼容安卓设备</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <label class="upload" id="drop-zone" for="video">
+          <input id="video" name="video" type="file" accept="video/*" required hidden />
+          <b>选择视频或拖到这里</b>
+          <span id="file-name">支持 MP4、MOV、WebM 等常见格式，最大 1 GB</span>
+        </label>
+
+        <div class="settings">
+          <label>片段时长 <output id="duration-text">3.0 秒</output>
+            <input id="duration" name="duration" type="range" min="1" max="5" step="0.5" value="3" />
+          </label>
+          <label>封面时刻 <output id="cover-text">1.5 秒</output>
+            <input id="cover-time" name="cover_time" type="range" min="0" max="30" step="0.1" value="1.5" />
+          </label>
+        </div>
+
+        <button id="submit" type="submit">生成文件</button>
+        <p id="status" class="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="notes">
+        <strong>格式说明</strong>
+        <p>两种模式都需要系统已安装 <code>ffmpeg</code> 和 <code>ffprobe</code>。视频只在此电脑处理，不会上传至第三方。</p>
+      </aside>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
